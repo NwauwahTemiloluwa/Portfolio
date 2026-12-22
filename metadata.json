@@ -1,0 +1,6 @@
+{
+  "name": "Folio",
+  "description": "A minimalist editorial portfolio app showcasing writing, marketing campaigns, science articles, tech projects, and technical documentation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

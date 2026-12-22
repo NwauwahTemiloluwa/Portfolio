@@ -1,0 +1,131 @@
+<resources>
+    <string name="app_name">Folio</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_archive">Archive</string>
+    <string name="nav_saved">Saved</string>
+    <string name="nav_about">About</string>
+
+    <!-- Home -->
+    <string name="section_featured">Featured Work</string>
+    <string name="section_selected">Latest Dispatches</string>
+    <string name="action_see_all">View archive</string>
+    <string name="action_toggle_theme">Switch color theme</string>
+
+    <!-- Archive -->
+    <string name="archive_title">Archive</string>
+    <string name="archive_subtitle">Essays, campaigns, research notes &amp; system specs</string>
+    <string name="search_placeholder">Search titles, topics, or tags…</string>
+    <string name="action_clear_search">Clear search</string>
+    <string name="action_sort">Sort</string>
+    <string name="action_view_grid">Switch to grid view</string>
+    <string name="action_view_list">Switch to list view</string>
+    <string name="sort_newest">Newest first</string>
+    <string name="sort_oldest">Oldest first</string>
+    <string name="sort_category">By category</string>
+    <string name="empty_archive_title">No matching pieces</string>
+    <string name="empty_archive_body">Try clearing your search query or switching to a different discipline.</string>
+    <string name="action_reset_filters">Reset filters</string>
+
+    <!-- Saved -->
+    <string name="saved_title">Reading List</string>
+    <string name="saved_subtitle">Bookmarks saved on this device</string>
+    <string name="empty_saved_title">Your reading list is quiet</string>
+    <string name="empty_saved_body">Tap the bookmark icon on any essay, case study, or spec to keep it here for offline reference.</string>
+    <string name="action_explore_archive">Explore archive</string>
+    <string name="action_remove_bookmark">Remove bookmark</string>
+    <string name="action_add_bookmark">Save for later</string>
+    <string name="saved_added_toast">Saved to reading list</string>
+    <string name="saved_removed_toast">Removed from reading list</string>
+
+    <!-- Reader / Detail -->
+    <string name="action_back">Go back</string>
+    <string name="action_share">Share</string>
+    <string name="action_open_live">Open live link</string>
+    <string name="action_copy_code">Copy</string>
+    <string name="code_copied_toast">Code copied to clipboard</string>
+    <string name="label_key_outcomes">Key Outcomes</string>
+    <string name="label_tags">Topics</string>
+    <string name="label_published">Published</string>
+    <string name="label_role">Role</string>
+    <string name="label_client">Publication / Partner</string>
+    <string name="action_more_reading">Continue reading</string>
+
+    <!-- About -->
+    <string name="about_title">About</string>
+    <string name="about_skills_title">Core Disciplines</string>
+    <string name="about_timeline_title">Selected Highlights</string>
+    <string name="about_contact_title">Work With Me</string>
+    <string name="about_contact_body">I’ll respond faster if you shoot an email here: nwauwahtemiloluwa@gmail.com.</string>
+    <string name="action_send_email">Send an email</string>
+    <string name="action_copy_email">Copy email</string>
+    <string name="email_copied_toast">Email address copied</string>
+    <string name="about_elsewhere_title">Elsewhere</string>
+
+    <!-- Publishing / Editor -->
+    <string name="action_new_post">New Post</string>
+    <string name="editor_new_title">New Post</string>
+    <string name="editor_edit_title">Edit Post</string>
+    <string name="action_publish">Publish</string>
+    <string name="action_update">Save changes</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="editor_tab_write">Write</string>
+    <string name="editor_tab_preview">Preview</string>
+    <string name="editor_field_title">Title</string>
+    <string name="editor_placeholder_title">An arresting editorial headline…</string>
+    <string name="editor_field_category">Category</string>
+    <string name="editor_field_date">Publication Date</string>
+    <string name="editor_field_read_time">Reading Time (min)</string>
+    <string name="editor_read_time_auto">Auto</string>
+    <string name="editor_field_summary">Short Summary</string>
+    <string name="editor_placeholder_summary">1–2 crisp sentences introducing the piece.</string>
+    <string name="editor_field_cover_url">Cover Image URL (optional)</string>
+    <string name="editor_placeholder_cover_url">https://images.example.com/cover.jpg</string>
+    <string name="editor_field_external_url">External Link URL (optional)</string>
+    <string name="editor_placeholder_external_url">https://example.com/full-essay</string>
+    <string name="editor_field_tags">Topics / Tags (optional)</string>
+    <string name="editor_placeholder_tags">Editorial, Strategy, Systems</string>
+    <string name="editor_field_featured">Feature this post on Home carousel</string>
+    <string name="editor_field_featured_desc">Pins this dispatch to the horizontal showcase on Home.</string>
+    <string name="editor_field_body">Full Body Content</string>
+    <string name="editor_placeholder_body">Write in clean Markdown:\n\n## Section Heading\nShare your narrative here.\n\n- Bullet point one\n- Bullet point two\n\n&gt; Pull quote — Attribution\n\n&gt; [!NOTE]\n&gt; Callout highlight text.\n\n```kotlin\nval clarity = true\n```</string>
+    <string name="editor_error_title_required">Please enter a post title.</string>
+    <string name="editor_error_summary_required">Please enter a short summary.</string>
+    <string name="editor_error_body_required">Please add body content before publishing.</string>
+    <string name="editor_error_date_invalid">Use YYYY-MM-DD format (e.g. 2026-12-21).</string>
+    <string name="post_published_toast">Post published to %1$s</string>
+    <string name="post_updated_toast">Post updated</string>
+    <string name="post_deleted_toast">Post deleted</string>
+    <string name="delete_dialog_title">Delete this post?</string>
+    <string name="delete_dialog_body">This will permanently remove “%1$s” from your portfolio and reading list.</string>
+    <string name="label_user_post">AUTHORED</string>
+    <string name="empty_home_title">Your portfolio is ready</string>
+    <string name="empty_home_body">Publish your first article, campaign, or research note using New Post. Everything you add is saved locally and can be edited or deleted anytime.</string>
+    <string name="empty_archive_first_title">No posts published yet</string>
+    <string name="empty_archive_first_body">Tap New Post to add your first piece, or import a JSON backup from About.</string>
+
+    <!-- Backup / JSON Export & Import -->
+    <string name="backup_title">Backup &amp; Transfer</string>
+    <string name="backup_subtitle">Export your posts as JSON or import a saved backup file.</string>
+    <string name="about_data_title">Portfolio Data</string>
+    <string name="about_data_body">Your published posts are saved locally on this device. Export a JSON snapshot to back them up or move them across devices.</string>
+    <string name="action_backup_json">Export / Import JSON</string>
+    <string name="action_export_json">Export JSON</string>
+    <string name="action_import_json">Import JSON</string>
+    <string name="action_copy_json">Copy JSON</string>
+    <string name="action_share_json">Share JSON</string>
+    <string name="action_save_json_file">Save .json file</string>
+    <string name="action_pick_json_file">Load .json file</string>
+    <string name="backup_paste_label">Paste JSON to import</string>
+    <string name="backup_copied_toast">JSON copied to clipboard</string>
+    <string name="backup_saved_toast">JSON backup saved</string>
+    <string name="backup_import_success">Imported %1$d post(s)</string>
+    <string name="backup_import_error">Could not import JSON: %1$s</string>
+
+    <!-- Accessibility -->
+    <string name="cd_portrait">Portrait of Oduagu Temiloluwa Nwauwah</string>
+    <string name="cd_cover_art">Cover artwork for %1$s</string>
+</resources>
