@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Folio — Oduagu Temiloluwa Nwauwah</title>
+  <meta name="description" content="Content Writer and Marketing Associate, with 4+ years experience in brand storytelling, fiction writing and content marketing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Light — Warm Archival Paper */
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-variant: #F1EEE7;
+      --surface-muted: #EBE6DC;
+      --ink: #17191D;
+      --ink-secondary: #4F545E;
+      --ink-tertiary: #727782;
+      --hairline: #E2DDD3;
+
+      /* Editorial Category Accents (Light) */
+      --accent-writing: #B84A39;
+      --accent-marketing: #9C6615;
+      --accent-science: #1D6A5E;
+      --accent-tech: #244E8F;
+      --accent-documentation: #4F487D;
+      --accent-all: #727782;
+
+      /* Code blocks */
+      --code-bg: #1B1F27;
+      --code-text: #E8E6E0;
+
+      /* Typography */
+      --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --rail-width: 248px;
+      --bottom-nav-height: 68px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-pill: 999px;
+      --shadow-subtle: 0 1px 2px rgba(23, 25, 29, 0.04);
+      --transition: 180ms ease;
+    }
+
+    html[data-theme="dark"] {
+      /* Dark — Deep Ink Slate */
+      --bg: #0F1115;
+      --surface: #161920;
+      --surface-variant: #1F242E;
+      --surface-muted: #262C37;
+      --ink: #F4F1EA;
+      --ink-secondary: #C0BBB0;
+      --ink-tertiary: #8E929D;
+      --hairline: #2A2F3A;
+
+      /* Editorial Category Accents (Dark) */
+      --accent-writing: #E88675;
+      --accent-marketing: #E6B562;
+      --accent-science: #6BC0B0;
+      --accent-tech: #82ACEF;
+      --accent-documentation: #A9A2DE;
+      --accent-all: #8E929D;
+
+      /* Code blocks */
+      --code-bg: #0A0C0F;
+      --code-text: #E4E1D9;
+      --shadow-subtle: none;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Desktop Side Rail */
+    .side-rail {
+      display: none;
+      width: var(--rail-width);
+      flex-shrink: 0;
+      border-right: 1px solid var(--hairline);
+      background: var(--bg);
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      padding: 28px 20px;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 0 8px 24px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 20px;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .brand-dot {
+      color: var(--accent-writing);
+    }
+
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-align: left;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .nav-item:hover {
+      background: var(--surface-variant);
+      color: var(--ink);
+    }
+
+    .nav-item.active {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--hairline);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .nav-item svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .badge-count {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    .rail-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    /* Mobile Header */
+    .mobile-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .mobile-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Mobile Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--bottom-nav-height);
+      background: var(--bg);
+      border-top: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 30;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .bottom-nav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: transparent;
+      border: none;
+      color: var(--ink-tertiary);
+      font-size: 0.7rem;
+      font-weight: 500;
+      min-height: 48px;
+    }
+
+    .bottom-nav-btn.active {
+      color: var(--ink);
+    }
+
+    .bottom-nav-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .bottom-badge {
+      position: absolute;
+      top: 8px;
+      left: calc(50% + 6px);
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: var(--radius-pill);
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Main Content Container */
+    .main-area {
+      flex: 1;
+      width: 100%;
+      padding: 24px 20px calc(var(--bottom-nav-height) + 40px);
+    }
+
+    .content-container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .reader-container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 500;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink);
+      transition: background-color var(--transition), border-color var(--transition), opacity var(--transition);
+    }
+
+    .btn:hover {
+      background: var(--surface-variant);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      background: var(--ink);
+    }
+
+    .btn-subtle {
+      background: transparent;
+      border-color: var(--hairline);
+      color: var(--ink-secondary);
+    }
+
+    .btn-subtle:hover {
+      background: var(--surface-variant);
+      color: var(--ink);
+    }
+
+    .btn-danger {
+      color: var(--accent-writing);
+      border-color: var(--hairline);
+      background: transparent;
+    }
+
+    .btn-danger:hover {
+      background: var(--surface-variant);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 0.8125rem;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink);
+      transition: background-color var(--transition);
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-variant);
+    }
+
+    /* Typography helpers */
+    .serif { font-family: var(--font-serif); }
+    .mono { font-family: var(--font-mono); }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-tertiary);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    /* Category Accent Helpers */
+    .cat-Writing { --cat-accent: var(--accent-writing); }
+    .cat-Marketing { --cat-accent: var(--accent-marketing); }
+    .cat-Science { --cat-accent: var(--accent-science); }
+    .cat-Tech { --cat-accent: var(--accent-tech); }
+    .cat-Documentation { --cat-accent: var(--accent-documentation); }
+    .cat-All { --cat-accent: var(--accent-all); }
+
+    .category-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--cat-accent, var(--ink-tertiary));
+    }
+
+    .category-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cat-accent, var(--ink-tertiary));
+      flex-shrink: 0;
+    }
+
+    /* Hero Section */
+    .hero-card {
+      padding: 8px 0 28px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 32px;
+    }
+
+    .hero-row {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-portrait-wrap {
+      width: 112px;
+      height: 112px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      flex-shrink: 0;
+      background: var(--surface-variant);
+    }
+
+    .hero-portrait {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .hero-name {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+    }
+
+    .hero-bio {
+      font-size: 1.05rem;
+      color: var(--ink-secondary);
+      margin: 0 0 18px;
+      max-width: 60ch;
+    }
+
+    .availability-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      margin-top: 20px;
+    }
+
+    .status-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-science);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .quick-link-chip:hover {
+      background: var(--surface-variant);
+      color: var(--ink);
+    }
+
+    /* Filter Chips */
+    .filter-row {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 8px;
+      padding-bottom: 4px;
+      margin-bottom: 24px;
+      scrollbar-width: none;
+    }
+
+    .filter-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: all var(--transition);
+    }
+
+    .filter-chip:hover {
+      background: var(--surface-variant);
+      color: var(--ink);
+    }
+
+    .filter-chip.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .filter-chip.active .category-dot {
+      background: var(--bg);
+    }
+
+    /* Featured Carousel */
+    .featured-section {
+      margin-bottom: 36px;
+    }
+
+    .featured-carousel {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .featured-card {
+      flex: 0 0 min(86%, 380px);
+      scroll-snap-align: start;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-top: 3px solid var(--cat-accent, var(--ink));
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform var(--transition), background-color var(--transition);
+    }
+
+    .featured-card:hover {
+      background: var(--surface-variant);
+    }
+
+    .featured-cover {
+      width: 100%;
+      height: 164px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--surface-variant);
+    }
+
+    .featured-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    /* Dispatch Cards & Lists */
+    .posts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--cat-accent, var(--hairline));
+      border-radius: var(--radius-md);
+      padding: 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .post-card:hover {
+      background: var(--surface-variant);
+    }
+
+    .post-card-cover {
+      width: 100%;
+      height: 148px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline);
+      margin-bottom: 4px;
+    }
+
+    .post-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .post-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.28;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .post-summary {
+      color: var(--ink-secondary);
+      font-size: 0.9375rem;
+      margin: 0;
+    }
+
+    .post-meta-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-tertiary);
+    }
+
+    .bookmark-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-tertiary);
+    }
+
+    .bookmark-btn:hover {
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    .bookmark-btn.saved {
+      color: var(--ink);
+    }
+
+    /* Empty States */
+    .empty-state {
+      border: 1px dashed var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 40px 24px;
+      text-align: center;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      margin: 0;
+    }
+
+    .empty-state p {
+      color: var(--ink-secondary);
+      font-size: 0.9375rem;
+      max-width: 44ch;
+      margin: 0;
+    }
+
+    /* Archive Controls */
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      font-size: 0.9375rem;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .select-input {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      font-size: 0.875rem;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 0 12px;
+      min-height: 38px;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .segmented button.active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* About View */
+    .about-header {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 28px;
+    }
+
+    .about-portrait-wrap {
+      width: 132px;
+      height: 156px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      flex-shrink: 0;
+    }
+
+    .about-bio p {
+      font-size: 1rem;
+      color: var(--ink-secondary);
+      margin: 0 0 16px;
+      line-height: 1.72;
+    }
+
+    .disciplines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .discipline-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-top: 3px solid var(--cat-accent, var(--ink));
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .discipline-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .skill-pill {
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-variant);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+      border-left: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -29px;
+      top: 6px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--ink);
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .timeline-role {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .timeline-org {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      margin: 2px 0 6px;
+    }
+
+    .timeline-desc {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    /* Detail Reader */
+    .reader-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .reader-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .reader-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 12px 0 14px;
+    }
+
+    .reader-summary {
+      font-size: 1.1rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+      margin: 0 0 20px;
+    }
+
+    .reader-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-tertiary);
+      padding: 12px 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 28px;
+    }
+
+    .reader-cover {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--hairline);
+      margin-bottom: 28px;
+    }
+
+    .reader-body h2, .reader-body h3 {
+      font-family: var(--font-serif);
+      margin: 28px 0 10px;
+      line-height: 1.25;
+    }
+
+    .reader-body h2 { font-size: 1.55rem; }
+    .reader-body h3 { font-size: 1.25rem; }
+
+    .reader-body p {
+      font-size: 1.03rem;
+      line-height: 1.78;
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+
+    .reader-body ul {
+      padding-left: 22px;
+      margin: 0 0 18px;
+    }
+
+    .reader-body li {
+      margin-bottom: 8px;
+      line-height: 1.7;
+    }
+
+    .pull-quote {
+      border-left: 3px solid var(--cat-accent, var(--ink));
+      padding: 6px 0 6px 20px;
+      margin: 24px 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .pull-quote cite {
+      display: block;
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-style: normal;
+      font-size: 0.75rem;
+      color: var(--ink-tertiary);
+    }
+
+    .callout-box {
+      background: var(--surface-variant);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--cat-accent, var(--ink));
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin: 22px 0;
+    }
+
+    .callout-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cat-accent, var(--ink-secondary));
+      margin-bottom: 6px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .metric-value {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--cat-accent, var(--ink));
+      line-height: 1.1;
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--ink-tertiary);
+      margin-top: 6px;
+    }
+
+    .code-wrap {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--hairline);
+      margin: 22px 0;
+      overflow: hidden;
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: rgba(232, 230, 224, 0.75);
+    }
+
+    .code-copy-btn {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: var(--code-text);
+      border-radius: var(--radius-sm);
+      padding: 3px 9px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+    }
+
+    .code-wrap pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.6;
+    }
+
+    .reader-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 17, 21, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 720px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .modal-head h2 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      margin: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-tertiary);
+      margin-bottom: 6px;
+    }
+
+    .field input[type="text"],
+    .field input[type="url"],
+    .field input[type="date"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.9375rem;
+    }
+
+    .field textarea {
+      min-height: 200px;
+      resize: vertical;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+
+    .category-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    .cat-option.selected {
+      border-color: var(--cat-accent);
+      color: var(--cat-accent);
+      font-weight: 600;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      font-size: 0.9rem;
+    }
+
+    .form-hint {
+      font-size: 0.78rem;
+      color: var(--ink-tertiary);
+      margin-top: 5px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--bottom-nav-height) + 18px);
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .hero-row {
+        flex-direction: row;
+        align-items: center;
+        gap: 28px;
+      }
+      .about-header {
+        flex-direction: row;
+        align-items: center;
+        gap: 28px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .side-rail {
+        display: flex;
+      }
+      .mobile-header,
+      .bottom-nav {
+        display: none;
+      }
+      .main-area {
+        margin-left: var(--rail-width);
+        padding: 44px 48px 64px;
+      }
+      .toast {
+        bottom: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Side Rail -->
+    <aside class="side-rail" aria-label="Primary navigation">
+      <div>
+        <div class="brand-mark">
+          <a href="#home" class="brand-title" data-nav="home">Folio<span class="brand-dot">.</span></a>
+        </div>
+        <nav class="rail-nav">
+          <button class="nav-item active" data-nav="home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+            <span>Home</span>
+          </button>
+          <button class="nav-item" data-nav="archive">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/></svg>
+            <span>Archive</span>
+          </button>
+          <button class="nav-item" data-nav="saved">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+            <span>Saved</span>
+            <span class="badge-count" id="railSavedCount">0</span>
+          </button>
+          <button class="nav-item" data-nav="about">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+            <span>About</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="rail-actions">
+        <button class="btn btn-primary" id="railNewPostBtn">+ New Post</button>
+        <button class="btn btn-subtle" id="railThemeBtn" aria-label="Toggle theme">
+          <span id="railThemeLabel">Dark mode</span>
+        </button>
+        <button class="btn btn-subtle btn-sm" id="railBackupBtn">Export / Import JSON</button>
+      </div>
+    </aside>
+
+    <!-- Mobile Header -->
+    <div style="flex:1; display:flex; flex-direction:column; min-width:0;">
+      <header class="mobile-header">
+        <a href="#home" class="brand-title" data-nav="home">Folio<span class="brand-dot">.</span></a>
+        <div class="mobile-header-actions">
+          <button class="btn btn-primary btn-sm" id="mobileNewPostBtn">+ New Post</button>
+          <button class="icon-btn" id="mobileThemeBtn" aria-label="Toggle color theme">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-area" id="mainView" tabindex="-1"></main>
+
+      <!-- Mobile Bottom Nav -->
+      <nav class="bottom-nav" aria-label="Mobile navigation">
+        <button class="bottom-nav-btn active" data-nav="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="bottom-nav-btn" data-nav="archive">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/></svg>
+          <span>Archive</span>
+        </button>
+        <button class="bottom-nav-btn" data-nav="saved">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+          <span>Saved</span>
+          <span class="bottom-badge" id="mobileSavedCount" style="display:none;">0</span>
+        </button>
+        <button class="bottom-nav-btn" data-nav="about">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>
+          <span>About</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Compose / Edit Modal -->
+  <div class="modal-backdrop hidden" id="composeModal" role="dialog" aria-modal="true" aria-labelledby="composeModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="composeModalTitle">New Post</h2>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-subtle btn-sm" id="composeBackupBtn">JSON Backup</button>
+          <button type="button" class="icon-btn" id="closeComposeBtn" aria-label="Close editor">✕</button>
+        </div>
+      </div>
+
+      <form id="composeForm" class="form-grid">
+        <input type="hidden" id="editPostId" />
+
+        <div class="field">
+          <label for="postTitle">Title *</label>
+          <input type="text" id="postTitle" required placeholder="e.g., How Positioning Turns Features Into Stories" />
+        </div>
+
+        <div class="field">
+          <label>Category *</label>
+          <div class="category-selector" id="categorySelector"></div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="postDate">Publication Date</label>
+            <input type="date" id="postDate" required />
+          </div>
+          <div class="field">
+            <label for="postReadTime">Estimated Reading Time (min)</label>
+            <input type="number" id="postReadTime" min="1" max="120" value="1" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="postSummary">Short Summary (1–2 sentences) *</label>
+          <input type="text" id="postSummary" required placeholder="A concise preview shown on Home and Archive cards." />
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="postCoverUrl">Cover Image URL (optional)</label>
+            <input type="url" id="postCoverUrl" placeholder="https://..." />
+          </div>
+          <div class="field">
+            <label for="postExternalUrl">External Link URL (optional)</label>
+            <input type="url" id="postExternalUrl" placeholder="https://..." />
+          </div>
+        </div>
+
+        <label class="toggle-row" for="postFeatured">
+          <span>Feature this post on Home carousel</span>
+          <input type="checkbox" id="postFeatured" style="width:18px; height:18px;" />
+        </label>
+
+        <div class="field">
+          <label for="postBody">Full Body Content (Markdown) *</label>
+          <textarea id="postBody" required placeholder="## Heading&#10;&#10;Write your article here...&#10;&#10;- Bullet point&#10;&#10;> Pull quote — Attribution&#10;&#10;> [!KEY NOTE]&#10;> Highlighted callout box.&#10;&#10;```js&#10;// Copyable code block&#10;```"></textarea>
+          <div class="form-hint">Supports ## headings, - bullets, &gt; quotes, &gt; [!TITLE] callouts, :::metrics blocks (value | label), and ```code``` blocks. Reading time auto-updates as you type.</div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px; padding-top:8px;">
+          <button type="button" class="btn btn-subtle" id="cancelComposeBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="publishPostBtn">Publish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Export / Import JSON Modal -->
+  <div class="modal-backdrop hidden" id="backupModal" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="backupModalTitle">Export / Import JSON</h2>
+        <button type="button" class="icon-btn" id="closeBackupBtn" aria-label="Close backup dialog">✕</button>
+      </div>
+      <p style="margin:0; color:var(--ink-secondary); font-size:0.9rem;">Back up your published posts as a JSON file or restore them on another browser.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <button type="button" class="btn btn-primary" id="downloadJsonBtn">Download JSON Backup</button>
+        <button type="button" class="btn" id="copyJsonBtn">Copy JSON</button>
+        <label class="btn" style="cursor:pointer;">
+          Import JSON File
+          <input type="file" id="importJsonFile" accept="application/json,.json" style="display:none;" />
+        </label>
+      </div>
+      <div class="field">
+        <label for="jsonTextArea">Or paste exported JSON to import</label>
+        <textarea id="jsonTextArea" placeholder='[{"id":"...","title":"..."}]' style="min-height:160px;"></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" class="btn btn-subtle" id="closeBackupBtnFooter">Close</button>
+        <button type="button" class="btn btn-primary" id="importJsonPasteBtn">Import Pasted JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STORAGE_POSTS = "folio_posts_v1";
+      const STORAGE_BOOKMARKS = "folio_bookmarks_v1";
+      const STORAGE_THEME = "folio_theme_v1";
+
+      const CATEGORIES = ["Writing", "Marketing", "Science", "Tech", "Documentation"];
+
+      const PROFILE = {
+        fullName: "Oduagu Temiloluwa Nwauwah",
+        firstName: "Temiloluwa",
+        shortBio: "Content Writer and Marketing Associate, with 4+ years experience in brand storytelling, fiction writing and content marketing.",
+        availability: "Available to work on challenging projects and opportunities as they relate to Content Marketing and Academic Research",
+        email: "nwauwahtemiloluwa@gmail.com",
+        portrait: "portrait.jpg",
+        socialLinks: [
+          { id: "linkedin", label: "LinkedIn", handle: "/in/temiloluwa-nwauwah", url: "https://www.linkedin.com/in/temiloluwa-nwauwah" },
+          { id: "x", label: "X / Twitter", handle: "@TNwauwah", url: "https://x.com/TNwauwah" }
+        ],
+        fullBio: [
+          "Temiloluwa Nwauwah is an amateur content and growth marketer with 4+ years of experience writing for fashion, growth, marketing, and technology. I have written over 50 authoritative articles (some under NDA) and have undertaken multiple courses on marketing, positioning, analytics, tracking, and customer lifecycle marketing.",
+          "My content has helped buyers all over the world locate products in Nigeria and Africa. I have also helped Project Managers and Growth Operators position themselves as thought and growth leaders in their field through review and editing of LinkedIn posts.",
+          "Temiloluwa Nwauwah is capable of writing amazing content in marketing, science, tech, and artificial intelligence. I am extremely versatile, and you never know what I’m capable of till you request a test article.",
+          "Beyond writing, I’m extremely agentic and have helped budding writers with editing and reviewing articles. I have contributed to heavy content projects, and when I am not writing or reviewing content, I am upskilling and learning new stuff on the internet."
+        ],
+        disciplines: [
+          { domain: "Writing", skills: ["Research", "Creative writing", "Content Writing", "Fiction Writing", "Reporting"] },
+          { domain: "Marketing", skills: ["Content Marketing", "GA4", "Positioning", "SEO", "GEO"] },
+          { domain: "Science", skills: ["Research", "Intuition", "Reasoning", "Clarity", "Logic"] },
+          { domain: "Tech", skills: ["Plain Language Editing", "UX Writing"] },
+          { domain: "Documentation", skills: ["Peer review"] }
+        ],
+        timeline: [
+          {
+            year: "February 2022 – July 2022",
+            role: "Content Writer",
+            organization: "Promavin Couture",
+            description: "Premium fashion content, 5 days a week."
+          },
+          {
+            year: "GrowthHackers Africa ⨯ Dara of Growth",
+            role: "Content Writer & Publisher",
+            organization: "Promavin Couture",
+            description: "Content writing and review, Email marketing."
+          },
+          {
+            year: "August 2026 – December 2026",
+            role: "Community Nigeria",
+            organization: "Mobility Nigeria",
+            description: "Creative writing and strategy, email marketing and community engagement on social media."
+          }
+        ]
+      };
+
+      const state = {
+        view: "home",
+        selectedPostId: null,
+        homeCategory: "All",
+        archiveCategory: "All",
+        archiveQuery: "",
+        archiveSort: "newest",
+        archiveLayout: "list",
+        posts: loadJson(STORAGE_POSTS, []),
+        bookmarks: loadJson(STORAGE_BOOKMARKS, []),
+        composeCategory: "Writing",
+        readTimeManual: false
+      };
+
+      // Utilities
+      function loadJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveState() {
+        localStorage.setItem(STORAGE_POSTS, JSON.stringify(state.posts));
+        localStorage.setItem(STORAGE_BOOKMARKS, JSON.stringify(state.bookmarks));
+        updateSavedBadges();
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function safeUrl(url) {
+        if (!url) return "";
+        const trimmed = String(url).trim();
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        return "";
+      }
+
+      function todayIso() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+
+      function formatDisplayDate(iso) {
+        if (!iso) return "";
+        const parts = iso.split("-");
+        if (parts.length !== 3) return iso;
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        if (Number.isNaN(d.getTime())) return iso;
+        return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      }
+
+      function estimateReadTime(text) {
+        const words = String(text || "").trim().split(/\s+/).filter(Boolean).length;
+        return Math.max(1, Math.round(words / 200));
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.classList.remove("show"), 2400);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast(successMsg);
+      }
+
+      // Theme
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem(STORAGE_THEME, theme);
+        const label = document.getElementById("railThemeLabel");
+        if (label) label.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+      }
+
+      function toggleTheme() {
+        const current = document.documentElement.getAttribute("data-theme") || "light";
+        applyTheme(current === "dark" ? "light" : "dark");
+      }
+
+      // Saved badges
+      function updateSavedBadges() {
+        const validCount = state.bookmarks.filter((id) => state.posts.some((p) => p.id === id)).length;
+        document.getElementById("railSavedCount").textContent = validCount;
+        const mobileBadge = document.getElementById("mobileSavedCount");
+        mobileBadge.textContent = validCount;
+        mobileBadge.style.display = validCount > 0 ? "inline-flex" : "none";
+      }
+
+      // Markdown renderer (safe, escaped)
+      function renderMarkdown(md) {
+        const lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+        const out = [];
+        let i = 0;
+
+        while (i < lines.length) {
+          const line = lines[i];
+          const trimmed = line.trim();
+
+          if (!trimmed) { i++; continue; }
+
+          // Code block
+          if (trimmed.startsWith("```")) {
+            const lang = trimmed.slice(3).trim() || "text";
+            const codeLines = [];
+            i++;
+            while (i < lines.length && !lines[i].trim().startsWith("```")) {
+              codeLines.push(lines[i]);
+              i++;
+            }
+            i++;
+            const codeText = codeLines.join("\n");
+            out.push(`
+              <div class="code-wrap">
+                <div class="code-head">
+                  <span>${escapeHtml(lang)}</span>
+                  <button type="button" class="code-copy-btn" data-copy-code="${escapeHtml(codeText)}">Copy</button>
+                </div>
+                <pre><code>${escapeHtml(codeText)}</code></pre>
+              </div>
+            `);
+            continue;
+          }
+
+          // Metrics grid :::metrics
+          if (trimmed.toLowerCase() === ":::metrics") {
+            const items = [];
+            i++;
+            while (i < lines.length && lines[i].trim() !== ":::") {
+              const parts = lines[i].split("|").map((s) => s.trim());
+              if (parts.length >= 2) {
+                items.push({ value: parts[0], label: parts[1] });
+              }
+              i++;
+            }
+            i++;
+            if (items.length) {
+              out.push(`<div class="metrics-grid">${items.map((m) => `
+                <div class="metric-card">
+                  <div class="metric-value">${escapeHtml(m.value)}</div>
+                  <div class="metric-label">${escapeHtml(m.label)}</div>
+                </div>`).join("")}</div>`);
+            }
+            continue;
+          }
+
+          // Callout > [!TITLE]
+          const calloutMatch = trimmed.match(/^>\s*\[!(.+?)\]\s*$/);
+          if (calloutMatch) {
+            const title = calloutMatch[1].trim();
+            const bodyLines = [];
+            i++;
+            while (i < lines.length && lines[i].trim().startsWith(">")) {
+              bodyLines.push(lines[i].trim().replace(/^>\s?/, ""));
+              i++;
+            }
+            out.push(`
+              <div class="callout-box">
+                <div class="callout-title">${escapeHtml(title)}</div>
+                <p style="margin:0;">${escapeHtml(bodyLines.join(" "))}</p>
+              </div>
+            `);
+            continue;
+          }
+
+          // Pull quote
+          if (trimmed.startsWith(">")) {
+            const quoteLines = [];
+            while (i < lines.length && lines[i].trim().startsWith(">")) {
+              quoteLines.push(lines[i].trim().replace(/^>\s?/, ""));
+              i++;
+            }
+            const joined = quoteLines.join(" ");
+            const parts = joined.split(/\s+[—–-]{1,2}\s+/);
+            const text = parts[0];
+            const attr = parts.length > 1 ? parts.slice(1).join(" — ") : "";
+            out.push(`<blockquote class="pull-quote">${escapeHtml(text)}${attr ? `<cite>— ${escapeHtml(attr)}</cite>` : ""}</blockquote>`);
+            continue;
+          }
+
+          // Headings
+          if (trimmed.startsWith("### ")) {
+            out.push(`<h3>${escapeHtml(trimmed.slice(4))}</h3>`);
+            i++; continue;
+          }
+          if (trimmed.startsWith("## ") || trimmed.startsWith("# ")) {
+            out.push(`<h2>${escapeHtml(trimmed.replace(/^#+\s+/, ""))}</h2>`);
+            i++; continue;
+          }
+
+          // Bullet list
+          if (/^[-*]\s+/.test(trimmed)) {
+            const bullets = [];
+            while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+              bullets.push(lines[i].trim().replace(/^[-*]\s+/, ""));
+              i++;
+            }
+            out.push(`<ul>${bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`);
+            continue;
+          }
+
+          // Paragraph
+          const paraLines = [];
+          while (
+            i < lines.length &&
+            lines[i].trim() &&
+            !lines[i].trim().startsWith("#") &&
+            !lines[i].trim().startsWith(">") &&
+            !lines[i].trim().startsWith("```") &&
+            !lines[i].trim().startsWith(":::") &&
+            !/^[-*]\s+/.test(lines[i].trim())
+          ) {
+            paraLines.push(lines[i].trim());
+            i++;
+          }
+          out.push(`<p>${escapeHtml(paraLines.join(" "))}</p>`);
+        }
+
+        return out.join("");
+      }
+
+      // Sorting helper
+      function getSortedPosts(list, sortMode) {
+        const copy = [...list];
+        if (sortMode === "oldest") {
+          copy.sort((a, b) => (a.dateIso || "").localeCompare(b.dateIso || ""));
+        } else if (sortMode === "category") {
+          copy.sort((a, b) => a.category.localeCompare(b.category) || (b.dateIso || "").localeCompare(a.dateIso || ""));
+        } else {
+          copy.sort((a, b) => (b.dateIso || "").localeCompare(a.dateIso || ""));
+        }
+        return copy;
+      }
+
+      // Shared card markup
+      function renderPostCard(post, showCover = false) {
+        const isSaved = state.bookmarks.includes(post.id);
+        const coverUrl = safeUrl(post.coverImageUrl);
+        return `
+          <article class="post-card cat-${escapeHtml(post.category)}" data-open-post="${escapeHtml(post.id)}">
+            ${showCover && coverUrl ? `<img class="post-card-cover" src="${escapeHtml(coverUrl)}" alt="${escapeHtml(post.title)}" loading="lazy" />` : ""}
+            <div class="post-meta-top">
+              <span class="category-badge"><span class="category-dot"></span>${escapeHtml(post.category)}</span>
+              <button type="button" class="bookmark-btn ${isSaved ? "saved" : ""}" data-toggle-bookmark="${escapeHtml(post.id)}" aria-label="${isSaved ? "Remove bookmark" : "Save post"}">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+              </button>
+            </div>
+            <h3 class="post-title">${escapeHtml(post.title)}</h3>
+            <p class="post-summary">${escapeHtml(post.summary)}</p>
+            <div class="post-meta-bottom">
+              <span>${escapeHtml(formatDisplayDate(post.dateIso))} · ${escapeHtml(post.readTimeMinutes)} min read</span>
+              ${post.featured ? `<span>FEATURED</span>` : ""}
+            </div>
+          </article>
+        `;
+      }
+
+      function renderFilterChips(activeCat, targetKey) {
+        const cats = ["All", ...CATEGORIES];
+        return `<div class="filter-row">${cats.map((c) => `
+          <button type="button" class="filter-chip cat-${escapeHtml(c)} ${activeCat === c ? "active" : ""}" data-${targetKey}="${escapeHtml(c)}">
+            ${c !== "All" ? `<span class="category-dot"></span>` : ""}
+            <span>${escapeHtml(c)}</span>
+          </button>`).join("")}</div>`;
+      }
+
+      // Views
+      function renderHome() {
+        const featured = getSortedPosts(state.posts.filter((p) => p.featured), "newest");
+        const filtered = getSortedPosts(
+          state.homeCategory === "All" ? state.posts : state.posts.filter((p) => p.category === state.homeCategory),
+          "newest"
+        );
+
+        const featuredHtml = featured.length ? `
+          <section class="featured-section">
+            <div class="section-header">
+              <h2 class="section-title">Featured Work</h2>
+              <span class="section-kicker">${featured.length} selected</span>
+            </div>
+            <div class="featured-carousel">
+              ${featured.map((p) => {
+                const cover = safeUrl(p.coverImageUrl);
+                return `
+                  <article class="featured-card cat-${escapeHtml(p.category)}" data-open-post="${escapeHtml(p.id)}">
+                    ${cover ? `<img class="featured-cover" src="${escapeHtml(cover)}" alt="${escapeHtml(p.title)}" loading="lazy" />` : ""}
+                    <div class="featured-body">
+                      <span class="category-badge"><span class="category-dot"></span>${escapeHtml(p.category)}</span>
+                      <h3 class="post-title">${escapeHtml(p.title)}</h3>
+                      <p class="post-summary">${escapeHtml(p.summary)}</p>
+                      <div class="post-meta-bottom">
+                        <span>${escapeHtml(formatDisplayDate(p.dateIso))}</span>
+                        <span>${escapeHtml(p.readTimeMinutes)} min read</span>
+                      </div>
+                    </div>
+                  </article>`;
+              }).join("")}
+            </div>
+          </section>
+        ` : "";
+
+        const dispatchesHtml = filtered.length
+          ? `<div class="posts-list">${filtered.map((p) => renderPostCard(p, false)).join("")}</div>`
+          : `<div class="empty-state">
+              <span class="section-kicker">${state.posts.length ? "No matches in " + escapeHtml(state.homeCategory) : "Fresh edition"}</span>
+              <h3>${state.posts.length ? "No posts in this category yet" : "Your folio is ready"}</h3>
+              <p>${state.posts.length ? "Try switching filters or publish a new piece under this category." : "Publish your first essay, case study, or note. It will appear immediately under its chosen category."}</p>
+              <button type="button" class="btn btn-primary" data-action="open-compose">+ New Post</button>
+            </div>`;
+
+        return `
+          <div class="content-container">
+            <section class="hero-card">
+              <div class="hero-row">
+                <div class="hero-portrait-wrap">
+                  <img class="hero-portrait" src="${escapeHtml(PROFILE.portrait)}" alt="Portrait of ${escapeHtml(PROFILE.fullName)}" />
+                </div>
+                <div style="flex:1; min-width:0;">
+                  <h1 class="hero-name">${escapeHtml(PROFILE.fullName)}</h1>
+                  <p class="hero-bio">${escapeHtml(PROFILE.shortBio)}</p>
+                  <div class="quick-links">
+                    <button type="button" class="quick-link-chip" data-copy-email="${escapeHtml(PROFILE.email)}">
+                      <span>${escapeHtml(PROFILE.email)}</span>
+                    </button>
+                    ${PROFILE.socialLinks.map((s) => `
+                      <a class="quick-link-chip" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.label)}</a>
+                    `).join("")}
+                  </div>
+                </div>
+              </div>
+              <div class="availability-banner">
+                <span class="status-pulse" aria-hidden="true"></span>
+                <span>${escapeHtml(PROFILE.availability)}</span>
+              </div>
+            </section>
+
+            ${featuredHtml}
+
+            <section>
+              <div class="section-header">
+                <h2 class="section-title">Latest Dispatches</h2>
+                <button type="button" class="btn btn-subtle btn-sm" data-action="open-compose">+ New Post</button>
+              </div>
+              ${renderFilterChips(state.homeCategory, "home-cat")}
+              ${dispatchesHtml}
+            </section>
+          </div>
+        `;
+      }
+
+      function renderArchive() {
+        const q = state.archiveQuery.trim().toLowerCase();
+        let list = state.posts.filter((p) => {
+          const catOk = state.archiveCategory === "All" || p.category === state.archiveCategory;
+          const queryOk = !q || p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || (p.rawMarkdown || "").toLowerCase().includes(q);
+          return catOk && queryOk;
+        });
+        list = getSortedPosts(list, state.archiveSort);
+
+        const listHtml = list.length
+          ? `<div class="${state.archiveLayout === "grid" ? "posts-grid" : "posts-list"}">${list.map((p) => renderPostCard(p, state.archiveLayout === "grid")).join("")}</div>`
+          : `<div class="empty-state">
+              <h3>${state.posts.length ? "No matching posts found" : "No posts published yet"}</h3>
+              <p>${state.posts.length ? "Adjust your search or category filter." : "Click New Post to add your first piece to the archive."}</p>
+              <button type="button" class="btn btn-primary" data-action="open-compose">+ New Post</button>
+            </div>`;
+
+        return `
+          <div class="content-container">
+            <div class="section-header">
+              <h1 class="section-title" style="font-size:2rem;">Archive</h1>
+              <button type="button" class="btn btn-primary btn-sm" data-action="open-compose">+ New Post</button>
+            </div>
+
+            <div class="controls-bar">
+              <input type="search" class="search-input" id="archiveSearch" placeholder="Search titles, summaries, or body text..." value="${escapeHtml(state.archiveQuery)}" aria-label="Search posts" />
+              <div class="controls-row">
+                <select class="select-input" id="archiveSort" aria-label="Sort posts">
+                  <option value="newest" ${state.archiveSort === "newest" ? "selected" : ""}>Newest first</option>
+                  <option value="oldest" ${state.archiveSort === "oldest" ? "selected" : ""}>Oldest first</option>
+                  <option value="category" ${state.archiveSort === "category" ? "selected" : ""}>By category</option>
+                </select>
+                <div class="segmented" role="group" aria-label="View layout">
+                  <button type="button" class="${state.archiveLayout === "list" ? "active" : ""}" data-layout="list">List</button>
+                  <button type="button" class="${state.archiveLayout === "grid" ? "active" : ""}" data-layout="grid">Grid</button>
+                </div>
+              </div>
+            </div>
+
+            ${renderFilterChips(state.archiveCategory, "archive-cat")}
+            ${listHtml}
+          </div>
+        `;
+      }
+
+      function renderSaved() {
+        const savedPosts = getSortedPosts(state.posts.filter((p) => state.bookmarks.includes(p.id)), "newest");
+        return `
+          <div class="content-container">
+            <div class="section-header">
+              <h1 class="section-title" style="font-size:2rem;">Saved</h1>
+              <span class="section-kicker">${savedPosts.length} bookmarked</span>
+            </div>
+            ${savedPosts.length
+              ? `<div class="posts-list">${savedPosts.map((p) => renderPostCard(p, false)).join("")}</div>`
+              : `<div class="empty-state">
+                  <h3>No saved posts yet</h3>
+                  <p>Bookmark any piece while browsing to keep it here for distraction-free reading later.</p>
+                  <button type="button" class="btn btn-subtle" data-nav="archive">Browse Archive</button>
+                </div>`}
+          </div>
+        `;
+      }
+
+      function renderAbout() {
+        return `
+          <div class="content-container">
+            <section class="about-header">
+              <div class="about-portrait-wrap">
+                <img class="hero-portrait" src="${escapeHtml(PROFILE.portrait)}" alt="Portrait of ${escapeHtml(PROFILE.fullName)}" />
+              </div>
+              <div style="flex:1; min-width:0;">
+                <h1 class="hero-name" style="margin-bottom:10px;">${escapeHtml(PROFILE.fullName)}</h1>
+                <p style="margin:0; color:var(--ink-secondary);">${escapeHtml(PROFILE.shortBio)}</p>
+                <div class="availability-banner" style="margin-top:14px;">
+                  <span class="status-pulse" aria-hidden="true"></span>
+                  <span>${escapeHtml(PROFILE.availability)}</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="about-bio" style="margin-bottom:36px;">
+              <div class="section-header">
+                <h2 class="section-title">About</h2>
+              </div>
+              ${PROFILE.fullBio.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+            </section>
+
+            <section>
+              <div class="section-header">
+                <h2 class="section-title">Core Disciplines</h2>
+              </div>
+              <div class="disciplines-grid">
+                ${PROFILE.disciplines.map((g) => `
+                  <div class="discipline-card cat-${escapeHtml(g.domain)}">
+                    <span class="category-badge"><span class="category-dot"></span>${escapeHtml(g.domain)}</span>
+                    <div class="discipline-pills">
+                      ${g.skills.map((s) => `<span class="skill-pill">${escapeHtml(s)}</span>`).join("")}
+                    </div>
+                  </div>`).join("")}
+              </div>
+            </section>
+
+            <section>
+              <div class="section-header">
+                <h2 class="section-title">Selected Highlights</h2>
+              </div>
+              <div class="timeline">
+                ${PROFILE.timeline.map((t) => `
+                  <div class="timeline-item">
+                    <div class="timeline-date">${escapeHtml(t.year)}</div>
+                    <h3 class="timeline-role">${escapeHtml(t.role)}</h3>
+                    <div class="timeline-org">${escapeHtml(t.organization)}</div>
+                    <p class="timeline-desc">${escapeHtml(t.description)}</p>
+                  </div>`).join("")}
+              </div>
+            </section>
+
+            <section class="contact-card">
+              <div class="section-kicker" style="margin-bottom:6px;">Work With Me</div>
+              <p style="font-family:var(--font-serif); font-size:1.25rem; margin:0 0 16px;">I’ll respond faster if you shoot an email here: ${escapeHtml(PROFILE.email)}.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <a class="btn btn-primary" href="mailto:${escapeHtml(PROFILE.email)}">Send Email</a>
+                <button type="button" class="btn" data-copy-email="${escapeHtml(PROFILE.email)}">Copy Email</button>
+                ${PROFILE.socialLinks.map((s) => `<a class="btn btn-subtle" href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.label)}</a>`).join("")}
+              </div>
+            </section>
+
+            <section class="contact-card" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+              <div>
+                <div class="section-kicker">Portfolio Data</div>
+                <div style="font-size:0.9rem; color:var(--ink-secondary); margin-top:4px;">${state.posts.length} post${state.posts.length === 1 ? "" : "s"} saved locally in this browser</div>
+              </div>
+              <button type="button" class="btn btn-subtle" data-action="open-backup">Export / Import JSON</button>
+            </section>
+          </div>
+        `;
+      }
+
+      function renderDetail() {
+        const post = state.posts.find((p) => p.id === state.selectedPostId);
+        if (!post) {
+          state.view = "home";
+          return renderHome();
+        }
+        const isSaved = state.bookmarks.includes(post.id);
+        const cover = safeUrl(post.coverImageUrl);
+        const extUrl = safeUrl(post.liveUrl);
+
+        return `
+          <div class="reader-container cat-${escapeHtml(post.category)}">
+            <div class="reader-topbar">
+              <button type="button" class="btn btn-subtle btn-sm" data-action="back-from-detail">← Back</button>
+              <div class="reader-actions">
+                <button type="button" class="btn btn-subtle btn-sm" data-toggle-bookmark="${escapeHtml(post.id)}">${isSaved ? "Saved" : "Save"}</button>
+                <button type="button" class="btn btn-subtle btn-sm" data-share-post="${escapeHtml(post.id)}">Share</button>
+                <button type="button" class="btn btn-subtle btn-sm" data-edit-post="${escapeHtml(post.id)}">Edit</button>
+                <button type="button" class="btn btn-danger btn-sm" data-delete-post="${escapeHtml(post.id)}">Delete</button>
+              </div>
+            </div>
+
+            <article>
+              <span class="category-badge"><span class="category-dot"></span>${escapeHtml(post.category)}</span>
+              <h1 class="reader-title">${escapeHtml(post.title)}</h1>
+              <p class="reader-summary">${escapeHtml(post.summary)}</p>
+
+              <div class="reader-meta">
+                <span>${escapeHtml(PROFILE.fullName)}</span>
+                <span>${escapeHtml(formatDisplayDate(post.dateIso))}</span>
+                <span>${escapeHtml(post.readTimeMinutes)} min read</span>
+                ${post.featured ? `<span>Featured</span>` : ""}
+              </div>
+
+              ${cover ? `<img class="reader-cover" src="${escapeHtml(cover)}" alt="${escapeHtml(post.title)}" />` : ""}
+
+              <div class="reader-body">
+                ${renderMarkdown(post.rawMarkdown)}
+              </div>
+
+              <div class="reader-footer">
+                <div>
+                  ${extUrl ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(extUrl)}" target="_blank" rel="noopener noreferrer">Open External Link ↗</a>` : ""}
+                </div>
+                <div style="display:flex; gap:8px;">
+                  <button type="button" class="btn btn-subtle btn-sm" data-edit-post="${escapeHtml(post.id)}">Edit Post</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-delete-post="${escapeHtml(post.id)}">Delete</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        `;
+      }
+
+      function render() {
+        updateSavedBadges();
+
+        // Update nav active states
+        document.querySelectorAll("[data-nav]").forEach((el) => {
+          const target = el.getAttribute("data-nav");
+          if (el.classList.contains("nav-item") || el.classList.contains("bottom-nav-btn")) {
+            el.classList.toggle("active", target === state.view || (state.view === "detail" && target === "home"));
+          }
+        });
+
+        const main = document.getElementById("mainView");
+        if (state.view === "home") main.innerHTML = renderHome();
+        else if (state.view === "archive") main.innerHTML = renderArchive();
+        else if (state.view === "saved") main.innerHTML = renderSaved();
+        else if (state.view === "about") main.innerHTML = renderAbout();
+        else if (state.view === "detail") main.innerHTML = renderDetail();
+
+        // Attach search & sort listeners if on Archive
+        const searchEl = document.getElementById("archiveSearch");
+        if (searchEl) {
+          searchEl.addEventListener("input", (e) => {
+            state.archiveQuery = e.target.value;
+            renderArchiveResultsOnly();
+          });
+        }
+        const sortEl = document.getElementById("archiveSort");
+        if (sortEl) {
+          sortEl.addEventListener("change", (e) => {
+            state.archiveSort = e.target.value;
+            render();
+          });
+        }
+      }
+
+      function renderArchiveResultsOnly() {
+        const main = document.getElementById("mainView");
+        const cursor = document.getElementById("archiveSearch")?.selectionStart ?? null;
+        main.innerHTML = renderArchive();
+        const searchEl = document.getElementById("archiveSearch");
+        if (searchEl) {
+          searchEl.focus();
+          if (cursor !== null) searchEl.setSelectionRange(cursor, cursor);
+          searchEl.addEventListener("input", (e) => {
+            state.archiveQuery = e.target.value;
+            renderArchiveResultsOnly();
+          });
+        }
+        const sortEl = document.getElementById("archiveSort");
+        if (sortEl) {
+          sortEl.addEventListener("change", (e) => {
+            state.archiveSort = e.target.value;
+            render();
+          });
+        }
+      }
+
+      // Compose modal logic
+      function renderCategorySelector() {
+        const wrap = document.getElementById("categorySelector");
+        wrap.innerHTML = CATEGORIES.map((cat) => `
+          <button type="button" class="cat-option cat-${escapeHtml(cat)} ${state.composeCategory === cat ? "selected" : ""}" data-select-cat="${escapeHtml(cat)}">
+            <span class="category-dot"></span>
+            <span>${escapeHtml(cat)}</span>
+          </button>`).join("");
+      }
+
+      function openCompose(postToEdit = null) {
+        state.readTimeManual = false;
+        document.getElementById("composeModalTitle").textContent = postToEdit ? "Edit Post" : "New Post";
+        document.getElementById("publishPostBtn").textContent = postToEdit ? "Save Changes" : "Publish";
+        document.getElementById("editPostId").value = postToEdit ? postToEdit.id : "";
+        document.getElementById("postTitle").value = postToEdit ? postToEdit.title : "";
+        state.composeCategory = postToEdit ? postToEdit.category : "Writing";
+        document.getElementById("postDate").value = postToEdit ? postToEdit.dateIso : todayIso();
+        document.getElementById("postReadTime").value = postToEdit ? postToEdit.readTimeMinutes : 1;
+        document.getElementById("postSummary").value = postToEdit ? postToEdit.summary : "";
+        document.getElementById("postCoverUrl").value = postToEdit ? (postToEdit.coverImageUrl || "") : "";
+        document.getElementById("postExternalUrl").value = postToEdit ? (postToEdit.liveUrl || "") : "";
+        document.getElementById("postFeatured").checked = postToEdit ? Boolean(postToEdit.featured) : false;
+        document.getElementById("postBody").value = postToEdit ? (postToEdit.rawMarkdown || "") : "";
+        renderCategorySelector();
+        document.getElementById("composeModal").classList.remove("hidden");
+        document.getElementById("postTitle").focus();
+      }
+
+      function closeCompose() {
+        document.getElementById("composeModal").classList.add("hidden");
+      }
+
+      function openBackup() {
+        document.getElementById("jsonTextArea").value = "";
+        document.getElementById("backupModal").classList.remove("hidden");
+      }
+
+      function closeBackup() {
+        document.getElementById("backupModal").classList.add("hidden");
+      }
+
+      function exportPostsJson() {
+        return JSON.stringify(state.posts, null, 2);
+      }
+
+      function importPostsFromString(raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.posts) ? parsed.posts : null);
+          if (!arr) throw new Error("Expected a JSON array of posts.");
+          let count = 0;
+          arr.forEach((entry) => {
+            if (!entry || !entry.title) return;
+            const cat = CATEGORIES.includes(entry.category) ? entry.category : "Writing";
+            const id = entry.id || `post_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+            const body = entry.rawMarkdown || entry.body || "";
+            const item = {
+              id,
+              title: String(entry.title).trim(),
+              category: cat,
+              dateIso: entry.dateIso || todayIso(),
+              readTimeMinutes: Math.max(1, Number(entry.readTimeMinutes) || estimateReadTime(body)),
+              summary: String(entry.summary || "").trim(),
+              coverImageUrl: safeUrl(entry.coverImageUrl || ""),
+              liveUrl: safeUrl(entry.liveUrl || ""),
+              featured: Boolean(entry.featured),
+              rawMarkdown: body
+            };
+            const idx = state.posts.findIndex((p) => p.id === id);
+            if (idx >= 0) state.posts[idx] = item;
+            else state.posts.unshift(item);
+            count++;
+          });
+          saveState();
+          render();
+          closeBackup();
+          showToast(`Imported ${count} post${count === 1 ? "" : "s"}`);
+        } catch (err) {
+          showToast("Invalid JSON format");
+        }
+      }
+
+      // Global click delegation
+      document.addEventListener("click", (e) => {
+        const target = e.target.closest("button, a, article");
+        if (!target) return;
+
+        // Bookmark toggle
+        const bmId = target.getAttribute("data-toggle-bookmark");
+        if (bmId) {
+          e.stopPropagation();
+          const idx = state.bookmarks.indexOf(bmId);
+          if (idx >= 0) {
+            state.bookmarks.splice(idx, 1);
+            showToast("Removed from Saved");
+          } else {
+            state.bookmarks.push(bmId);
+            showToast("Saved for later");
+          }
+          saveState();
+          render();
+          return;
+        }
+
+        // Copy code
+        if (target.hasAttribute("data-copy-code")) {
+          e.stopPropagation();
+          copyText(target.getAttribute("data-copy-code"), "Code copied");
+          return;
+        }
+
+        // Copy email
+        if (target.hasAttribute("data-copy-email")) {
+          e.stopPropagation();
+          copyText(target.getAttribute("data-copy-email"), "Email copied");
+          return;
+        }
+
+        // Share post
+        const shareId = target.getAttribute("data-share-post");
+        if (shareId) {
+          const post = state.posts.find((p) => p.id === shareId);
+          if (post) {
+            const shareData = { title: post.title, text: post.summary, url: safeUrl(post.liveUrl) || window.location.href };
+            if (navigator.share) {
+              navigator.share(shareData).catch(() => {});
+            } else {
+              copyText(`${post.title} — ${post.summary}`, "Link summary copied");
+            }
+          }
+          return;
+        }
+
+        // Edit post
+        const editId = target.getAttribute("data-edit-post");
+        if (editId) {
+          const post = state.posts.find((p) => p.id === editId);
+          if (post) openCompose(post);
+          return;
+        }
+
+        // Delete post
+        const deleteId = target.getAttribute("data-delete-post");
+        if (deleteId) {
+          if (confirm("Delete this post permanently?")) {
+            state.posts = state.posts.filter((p) => p.id !== deleteId);
+            state.bookmarks = state.bookmarks.filter((id) => id !== deleteId);
+            saveState();
+            state.selectedPostId = null;
+            state.view = "home";
+            render();
+            showToast("Post deleted");
+          }
+          return;
+        }
+
+        // Compose category pill
+        const selCat = target.getAttribute("data-select-cat");
+        if (selCat) {
+          state.composeCategory = selCat;
+          renderCategorySelector();
+          return;
+        }
+
+        // Filter chips
+        const homeCat = target.getAttribute("data-home-cat");
+        if (homeCat) {
+          state.homeCategory = homeCat;
+          render();
+          return;
+        }
+        const archCat = target.getAttribute("data-archive-cat");
+        if (archCat) {
+          state.archiveCategory = archCat;
+          render();
+          return;
+        }
+
+        // Archive layout
+        const layout = target.getAttribute("data-layout");
+        if (layout) {
+          state.archiveLayout = layout;
+          render();
+          return;
+        }
+
+        // Navigation
+        const nav = target.getAttribute("data-nav");
+        if (nav) {
+          e.preventDefault();
+          state.view = nav;
+          state.selectedPostId = null;
+          window.scrollTo({ top: 0, behavior: "instant" });
+          render();
+          return;
+        }
+
+        // Actions
+        const action = target.getAttribute("data-action");
+        if (action === "open-compose") { openCompose(); return; }
+        if (action === "open-backup") { openBackup(); return; }
+        if (action === "back-from-detail") {
+          state.selectedPostId = null;
+          state.view = "home";
+          render();
+          return;
+        }
+
+        // Open post card
+        const postId = target.getAttribute("data-open-post");
+        if (postId) {
+          state.selectedPostId = postId;
+          state.view = "detail";
+          window.scrollTo({ top: 0, behavior: "instant" });
+          render();
+        }
+      });
+
+      // Fixed button bindings
+      document.getElementById("railNewPostBtn").addEventListener("click", () => openCompose());
+      document.getElementById("mobileNewPostBtn").addEventListener("click", () => openCompose());
+      document.getElementById("railThemeBtn").addEventListener("click", toggleTheme);
+      document.getElementById("mobileThemeBtn").addEventListener("click", toggleTheme);
+      document.getElementById("railBackupBtn").addEventListener("click", openBackup);
+      document.getElementById("composeBackupBtn").addEventListener("click", openBackup);
+      document.getElementById("closeComposeBtn").addEventListener("click", closeCompose);
+      document.getElementById("cancelComposeBtn").addEventListener("click", closeCompose);
+      document.getElementById("closeBackupBtn").addEventListener("click", closeBackup);
+      document.getElementById("closeBackupBtnFooter").addEventListener("click", closeBackup);
+
+      document.getElementById("postReadTime").addEventListener("input", () => {
+        state.readTimeManual = true;
+      });
+      document.getElementById("postBody").addEventListener("input", (e) => {
+        if (!state.readTimeManual) {
+          document.getElementById("postReadTime").value = estimateReadTime(e.target.value);
+        }
+      });
+
+      document.getElementById("composeForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const existingId = document.getElementById("editPostId").value.trim();
+        const id = existingId || `post_${Date.now()}`;
+        const body = document.getElementById("postBody").value.trim();
+        const item = {
+          id,
+          title: document.getElementById("postTitle").value.trim(),
+          category: state.composeCategory,
+          dateIso: document.getElementById("postDate").value || todayIso(),
+          readTimeMinutes: Math.max(1, Number(document.getElementById("postReadTime").value) || estimateReadTime(body)),
+          summary: document.getElementById("postSummary").value.trim(),
+          coverImageUrl: safeUrl(document.getElementById("postCoverUrl").value),
+          liveUrl: safeUrl(document.getElementById("postExternalUrl").value),
+          featured: document.getElementById("postFeatured").checked,
+          rawMarkdown: body
+        };
+
+        const idx = state.posts.findIndex((p) => p.id === id);
+        if (idx >= 0) state.posts[idx] = item;
+        else state.posts.unshift(item);
+
+        saveState();
+        closeCompose();
+        state.selectedPostId = item.id;
+        state.view = "detail";
+        render();
+        showToast(existingId ? "Post updated" : `Published to ${item.category}`);
+      });
+
+      document.getElementById("downloadJsonBtn").addEventListener("click", () => {
+        const blob = new Blob([exportPostsJson()], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `folio-posts-${todayIso()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Backup downloaded");
+      });
+
+      document.getElementById("copyJsonBtn").addEventListener("click", () => {
+        copyText(exportPostsJson(), "JSON copied to clipboard");
+      });
+
+      document.getElementById("importJsonFile").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => importPostsFromString(String(reader.result || ""));
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("importJsonPasteBtn").addEventListener("click", () => {
+        importPostsFromString(document.getElementById("jsonTextArea").value);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeCompose();
+          closeBackup();
+        }
+      });
+
+      // Init
+      applyTheme(localStorage.getItem(STORAGE_THEME) || "light");
+      render();
+    })();
+  </script>
+</body>
+</html>
