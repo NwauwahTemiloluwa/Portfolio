@@ -1460,14 +1460,16 @@
         <h2 id="backupModalTitle">Export / Import JSON</h2>
         <button type="button" class="icon-btn" id="closeBackupBtn" aria-label="Close backup dialog">✕</button>
       </div>
-      <p style="margin:0; color:var(--ink-secondary); font-size:0.9rem;">Back up your published posts as a JSON file or restore them on another browser.</p>
+      <p style="margin:0; color:var(--ink-secondary); font-size:0.9rem;">Write, edit, or delete posts here, then download <strong>posts.json</strong> and upload it to your GitHub repo to publish updates for everyone.</p>
+      <div id="syncStatusNote" class="form-hint" style="margin:0; display:none; color:var(--accent-writing);"></div>
       <div style="display:flex; flex-wrap:wrap; gap:10px;">
-        <button type="button" class="btn btn-primary" id="downloadJsonBtn">Download JSON Backup</button>
+        <button type="button" class="btn btn-primary" id="downloadJsonBtn">Download posts.json</button>
         <button type="button" class="btn" id="copyJsonBtn">Copy JSON</button>
         <label class="btn" style="cursor:pointer;">
           Import JSON File
           <input type="file" id="importJsonFile" accept="application/json,.json" style="display:none;" />
         </label>
+        <button type="button" class="btn btn-subtle" id="resetLiveBtn">Reload Live posts.json</button>
       </div>
       <div class="field">
         <label for="jsonTextArea">Or paste exported JSON to import</label>
@@ -1487,6 +1489,8 @@
       const STORAGE_POSTS = "folio_posts_v1";
       const STORAGE_BOOKMARKS = "folio_bookmarks_v1";
       const STORAGE_THEME = "folio_theme_v1";
+      const STORAGE_DIRTY = "folio_posts_dirty_v1";
+      const STORAGE_REMOTE_SIG = "folio_remote_sig_v1";
 
       const CATEGORIES = ["Writing", "Marketing", "Science", "Tech", "Documentation"];
 
@@ -1547,7 +1551,9 @@
         posts: loadJson(STORAGE_POSTS, []),
         bookmarks: loadJson(STORAGE_BOOKMARKS, []),
         composeCategory: "Writing",
-        readTimeManual: false
+        readTimeManual: false,
+        hasLocalChanges: localStorage.getItem(STORAGE_DIRTY) === "1",
+        loadedFromRemote: false
       };
 
       // Utilities
@@ -1560,10 +1566,64 @@
         }
       }
 
-      function saveState() {
+      function saveState(markDirty = false) {
+        if (markDirty) {
+          state.hasLocalChanges = true;
+          localStorage.setItem(STORAGE_DIRTY, "1");
+        }
         localStorage.setItem(STORAGE_POSTS, JSON.stringify(state.posts));
         localStorage.setItem(STORAGE_BOOKMARKS, JSON.stringify(state.bookmarks));
         updateSavedBadges();
+      }
+
+      function normalizePostEntry(entry) {
+        if (!entry || !entry.title) return null;
+        const cat = CATEGORIES.includes(entry.category) ? entry.category : "Writing";
+        const body = String(entry.rawMarkdown || entry.body || "");
+        return {
+          id: String(entry.id || `post_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`),
+          title: String(entry.title).trim(),
+          category: cat,
+          dateIso: entry.dateIso || todayIso(),
+          readTimeMinutes: Math.max(1, Number(entry.readTimeMinutes) || estimateReadTime(body)),
+          summary: String(entry.summary || "").trim(),
+          coverImageUrl: safeUrl(entry.coverImageUrl || ""),
+          liveUrl: safeUrl(entry.liveUrl || ""),
+          featured: Boolean(entry.featured),
+          rawMarkdown: body
+        };
+      }
+
+      async function syncFromPostsJson(force = false) {
+        if (window.location.protocol === "file:") return false;
+        try {
+          const res = await fetch(`./posts.json?t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) return false;
+          const rawText = await res.text();
+          const parsed = JSON.parse(rawText);
+          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.posts) ? parsed.posts : null);
+          if (!arr) return false;
+
+          const remoteSig = `${rawText.length}:${rawText}`;
+          const prevSig = localStorage.getItem(STORAGE_REMOTE_SIG);
+          const remotePosts = arr.map(normalizePostEntry).filter(Boolean);
+          state.loadedFromRemote = true;
+
+          // Replace local cache when forced, when no local edits exist, or when GitHub has a newer posts.json
+          if (force || !state.hasLocalChanges || (prevSig !== null && remoteSig !== prevSig)) {
+            state.posts = remotePosts;
+            state.hasLocalChanges = false;
+            localStorage.removeItem(STORAGE_DIRTY);
+            localStorage.setItem(STORAGE_REMOTE_SIG, remoteSig);
+            saveState(false);
+            render();
+          } else if (prevSig === null) {
+            localStorage.setItem(STORAGE_REMOTE_SIG, remoteSig);
+          }
+          return true;
+        } catch {
+          return false;
+        }
       }
 
       function escapeHtml(str) {
@@ -2041,7 +2101,7 @@
             <section class="contact-card" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
               <div>
                 <div class="section-kicker">Portfolio Data</div>
-                <div style="font-size:0.9rem; color:var(--ink-secondary); margin-top:4px;">${state.posts.length} post${state.posts.length === 1 ? "" : "s"} saved locally in this browser</div>
+                <div style="font-size:0.9rem; color:var(--ink-secondary); margin-top:4px;">${state.posts.length} post${state.posts.length === 1 ? "" : "s"}${state.hasLocalChanges ? " · unpublished local changes (download posts.json to go live)" : state.loadedFromRemote ? " · synced from live posts.json" : " · saved locally in this browser"}</div>
               </div>
               <button type="button" class="btn btn-subtle" data-action="open-backup">Export / Import JSON</button>
             </section>
@@ -2195,6 +2255,15 @@
 
       function openBackup() {
         document.getElementById("jsonTextArea").value = "";
+        const note = document.getElementById("syncStatusNote");
+        if (note) {
+          if (state.hasLocalChanges) {
+            note.textContent = "You have unpublished changes on this device. Download posts.json and upload it to GitHub so visitors see them.";
+            note.style.display = "block";
+          } else {
+            note.style.display = "none";
+          }
+        }
         document.getElementById("backupModal").classList.remove("hidden");
       }
 
@@ -2213,31 +2282,17 @@
           if (!arr) throw new Error("Expected a JSON array of posts.");
           let count = 0;
           arr.forEach((entry) => {
-            if (!entry || !entry.title) return;
-            const cat = CATEGORIES.includes(entry.category) ? entry.category : "Writing";
-            const id = entry.id || `post_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-            const body = entry.rawMarkdown || entry.body || "";
-            const item = {
-              id,
-              title: String(entry.title).trim(),
-              category: cat,
-              dateIso: entry.dateIso || todayIso(),
-              readTimeMinutes: Math.max(1, Number(entry.readTimeMinutes) || estimateReadTime(body)),
-              summary: String(entry.summary || "").trim(),
-              coverImageUrl: safeUrl(entry.coverImageUrl || ""),
-              liveUrl: safeUrl(entry.liveUrl || ""),
-              featured: Boolean(entry.featured),
-              rawMarkdown: body
-            };
-            const idx = state.posts.findIndex((p) => p.id === id);
+            const item = normalizePostEntry(entry);
+            if (!item) return;
+            const idx = state.posts.findIndex((p) => p.id === item.id);
             if (idx >= 0) state.posts[idx] = item;
             else state.posts.unshift(item);
             count++;
           });
-          saveState();
+          saveState(true);
           render();
           closeBackup();
-          showToast(`Imported ${count} post${count === 1 ? "" : "s"}`);
+          showToast(`Imported ${count} post${count === 1 ? "" : "s"} — download posts.json to publish`);
         } catch (err) {
           showToast("Invalid JSON format");
         }
@@ -2305,14 +2360,14 @@
         // Delete post
         const deleteId = target.getAttribute("data-delete-post");
         if (deleteId) {
-          if (confirm("Delete this post permanently?")) {
+          if (confirm("Delete this post?")) {
             state.posts = state.posts.filter((p) => p.id !== deleteId);
             state.bookmarks = state.bookmarks.filter((id) => id !== deleteId);
-            saveState();
+            saveState(true);
             state.selectedPostId = null;
             state.view = "home";
             render();
-            showToast("Post deleted");
+            showToast("Deleted locally — upload posts.json to update live site");
           }
           return;
         }
@@ -2422,12 +2477,12 @@
         if (idx >= 0) state.posts[idx] = item;
         else state.posts.unshift(item);
 
-        saveState();
+        saveState(true);
         closeCompose();
         state.selectedPostId = item.id;
         state.view = "detail";
         render();
-        showToast(existingId ? "Post updated" : `Published to ${item.category}`);
+        showToast(existingId ? "Updated — upload posts.json to publish live" : `Saved to ${item.category} — upload posts.json to publish live`);
       });
 
       document.getElementById("downloadJsonBtn").addEventListener("click", () => {
@@ -2435,10 +2490,20 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `folio-posts-${todayIso()}.json`;
+        a.download = "posts.json";
         a.click();
         URL.revokeObjectURL(url);
-        showToast("Backup downloaded");
+        showToast("Downloaded posts.json");
+      });
+
+      document.getElementById("resetLiveBtn").addEventListener("click", async () => {
+        const ok = await syncFromPostsJson(true);
+        if (ok) {
+          closeBackup();
+          showToast("Reloaded live posts.json");
+        } else {
+          showToast("Could not load live posts.json (open via GitHub Pages or a local server)");
+        }
       });
 
       document.getElementById("copyJsonBtn").addEventListener("click", () => {
@@ -2468,6 +2533,7 @@
       // Init
       applyTheme(localStorage.getItem(STORAGE_THEME) || "light");
       render();
+      syncFromPostsJson(false);
     })();
   </script>
 </body>
