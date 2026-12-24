@@ -8,6 +8,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB34SG8C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
   <style>
     :root {
       /* Light — Warm Archival Paper */
@@ -1309,6 +1318,9 @@
   </style>
 </head>
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB34SG8C" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <div class="app-shell">
     <!-- Desktop Side Rail -->
     <aside class="side-rail" aria-label="Primary navigation">
@@ -1503,6 +1515,10 @@
       onSnapshot,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+    import {
+      getAnalytics,
+      isSupported as isAnalyticsSupported
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
 
     (() => {
       const OWNER_EMAIL = "nwauwahtemiloluwa@gmail.com";
@@ -1519,6 +1535,12 @@
       const firebaseApp = initializeApp(FIREBASE_CONFIG);
       const auth = getAuth(firebaseApp);
       const db = getFirestore(firebaseApp);
+      let analytics = null;
+      isAnalyticsSupported()
+        .then((supported) => {
+          if (supported) analytics = getAnalytics(firebaseApp);
+        })
+        .catch(() => {});
       const googleProvider = new GoogleAuthProvider();
       googleProvider.setCustomParameters({ prompt: "select_account" });
 
@@ -2282,6 +2304,22 @@
         `;
       }
 
+      let lastTrackedRoute = "";
+      function trackCurrentView() {
+        const routeKey = state.view === "detail" && state.selectedPostId
+          ? `detail:${state.selectedPostId}`
+          : state.view;
+        if (routeKey === lastTrackedRoute) return;
+        lastTrackedRoute = routeKey;
+        const post = state.view === "detail" ? state.posts.find((p) => p.id === state.selectedPostId) : null;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: "folio_page_view",
+          page_path: post ? `/post/${post.id}` : `/${state.view}`,
+          page_title: post ? `${post.title} — Folio` : `${state.view.charAt(0).toUpperCase() + state.view.slice(1)} — Folio`
+        });
+      }
+
       function render() {
         updateSavedBadges();
         updateAuthUi();
@@ -2300,6 +2338,7 @@
         else if (state.view === "saved") main.innerHTML = renderSaved();
         else if (state.view === "about") main.innerHTML = renderAbout();
         else if (state.view === "detail") main.innerHTML = renderDetail();
+        trackCurrentView();
 
         // Attach search & sort listeners if on Archive
         const searchEl = document.getElementById("archiveSearch");
