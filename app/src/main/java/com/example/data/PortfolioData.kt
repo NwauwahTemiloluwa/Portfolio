@@ -94,14 +94,14 @@ object PortfolioData {
                 description = "Premium fashion content, 5 days a week."
             ),
             TimelineHighlight(
-                year = "GrowthHackers Africa ⨯ Dara of Growth",
+                year = "July 2024 – Present",
                 title = "Content Writer & Publisher",
-                organization = "Promavin Couture",
-                description = "Content writing and review, Email marketing."
+                organization = "GrowthHackers Africa (Volunteer) ⨯ Dara of Growth",
+                description = "Content (Blogs, recaps, Job descriptions and Email) writing and review. Social media management and online webinar organisation."
             ),
             TimelineHighlight(
                 year = "August 2026 – December 2026",
-                title = "Community Nigeria",
+                title = "Community Management",
                 organization = "Mobility Nigeria",
                 description = "Creative writing and strategy, email marketing and community engagement on social media."
             )
